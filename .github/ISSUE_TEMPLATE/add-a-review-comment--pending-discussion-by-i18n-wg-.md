@@ -4,9 +4,8 @@ about: For use by i18n reviewers to propose issues that will be raised against a
   spec after discussion with the i18n WG.
 title: Short_but_informative_title_here
 labels: pending
-assignees: ''
-
 ---
+
 ## Proposed comment
 
 Section_etc_title
