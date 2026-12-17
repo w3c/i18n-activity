@@ -1,5 +1,140 @@
 var owner = 'w3c'
 
+// Shared section tree for all gap analysis documents. A document can override the
+// default status class of individual sections with respecConfig.gapSectionClasses.
+var gapAnalysisSectionTree = [
+	{
+		id: 'direction',
+		title: 'Text direction',
+		intro: 'See also General page layout &amp; progression for features such as column layout, page turning direction, etc. that are affected by text direction.',
+		sections: [
+			{ id: 'writing_mode', title: 'Writing mode' },
+			{ id: 'bidi_text', title: 'Bidirectional text' },
+		],
+	},
+	{
+		id: 'h_shaping',
+		title: 'Glyph shaping &amp; positioning',
+		sections: [
+			{ id: 'fonts', title: 'Fonts &amp; font styles' },
+			{ id: 'glyphs', title: 'Context-based shaping and positioning' },
+			{ id: 'letterforms', title: 'Letterform slopes, weights, &amp; italics' },
+			{ id: 'cursive', title: 'Cursive text' },
+			{ id: 'transforms', title: 'Case &amp; other character transforms' },
+		],
+	},
+	{
+		id: 'h_units',
+		title: 'Typographic units',
+		sections: [
+			{ id: 'encoding', title: 'Characters &amp; encoding' },
+			{ id: 'segmentation', title: 'Grapheme/word segmentation &amp; selection' },
+		],
+	},
+	{
+		id: 'h_inline',
+		title: 'Punctuation &amp; inline features',
+		sections: [
+			{ id: 'punctuation_etc', title: 'Phrase &amp; section boundaries' },
+			{ id: 'quotations', title: 'Quotations &amp; citations' },
+			{ id: 'emphasis', title: 'Emphasis &amp; highlighting' },
+			{ id: 'abbrev', title: 'Abbreviation, ellipsis &amp; repetition' },
+			{ id: 'inline_notes', title: 'Inline notes &amp; annotations' },
+			{ id: 'text_decoration', title: 'Text decoration &amp; other inline features' },
+			{ id: 'data_formats', title: 'Data formats &amp; numbers' },
+		],
+	},
+	{
+		id: 'h_lines_and_paragraphs',
+		title: 'Line and paragraph layout',
+		sections: [
+			{ id: 'line_breaking', title: 'Line breaking &amp; hyphenation' },
+			{ id: 'justification', title: 'Text alignment &amp; justification' },
+			{ id: 'spacing', title: 'Text spacing' },
+			{ id: 'baselines', title: 'Baselines, line-height, etc' },
+			{ id: 'lists', title: 'Lists, counters, etc.' },
+			{ id: 'initials', title: 'Styling initials' },
+		],
+	},
+	{
+		id: 'h_pages',
+		title: 'Page &amp; book layout',
+		sections: [
+			{ id: 'page_layout', title: 'General page layout &amp; progression' },
+			{ id: 'grids_tables', title: 'Grids &amp; tables' },
+			{ id: 'footnotes_etc', title: 'Footnotes, endnotes, etc.' },
+			{ id: 'headers_footers', title: 'Page headers, footers, etc.' },
+			{ id: 'interaction', title: 'Forms &amp; user interaction' },
+		],
+	},
+	{
+		id: 'h_other',
+		title: 'Other',
+		sections: [
+			{
+				id: 'culturespecific',
+				title: 'Culture-specific features',
+				prompt: "Sometimes a script or language does things that are not common outside of its sphere of influence. This is a loose bag of additional items that weren't previously mentioned. This section may also be relevant for observations related to locale formats (such as number, date, currency, format support).",
+			},
+			{
+				id: 'other',
+				title: 'What else?',
+				prompt: 'There are many other CSS modules which may need review for script-specific requirements, not to mention the SVG, HTML, Speech, MathML and other specifications. What else is likely to cause problems for worldwide deployment of the Web, and what requirements need to be addressed to make the Web function well locally?',
+			},
+		],
+	},
+]
+
+
+function buildGapAnalysisSectionsHTML (sectionClasses) {
+	var html = ''
+	for (var i=0; i<gapAnalysisSectionTree.length; i++) {
+		var group = gapAnalysisSectionTree[i]
+		html += '<section id="'+group.id+'">\n'
+		html += '<h2>'+group.title+'</h2>\n'
+		if (group.intro) html += '<p>'+group.intro+'</p>\n'
+		for (var j=0; j<group.sections.length; j++) {
+			var section = group.sections[j]
+			var statusClass = (sectionClasses && sectionClasses[section.id]) || 'tbd'
+			html += '\n<section id="'+section.id+'" class="'+statusClass+'">\n'
+			html += '<h3>'+section.title+'</h3>\n'
+			if (section.prompt) html += '<p class="status_prompt">'+section.prompt+'</p>\n'
+			else html += '<p id="prompt-'+section.id+'" class="status_prompt promptStub"></p>\n'
+			html += '<div id="insert-'+section.id+'"></div>\n'
+			html += '</section>\n'
+		}
+		html += '</section>\n'
+	}
+	return html
+}
+
+
+// Replaces the #gap-analysis-sections placeholder in a gap analysis document
+// with the shared section tree, applying per-document status classes.
+function addGapAnalysisSections () {
+	var placeholder = document.getElementById('gap-analysis-sections')
+	if (!placeholder) {
+		if (!document.getElementById('direction')) console.error('Cannot find #gap-analysis-sections placeholder')
+		return
+	}
+	var sectionClasses = (typeof respecConfig !== 'undefined' && respecConfig.gapSectionClasses) || {}
+	placeholder.outerHTML = buildGapAnalysisSectionsHTML(sectionClasses)
+}
+
+
+async function importStyleSheet () {
+	const elems = document.querySelectorAll(`link[rel='stylesheet'][data-import]`)
+	await Promise.all(
+		[...elems].map(async link => {
+			const text = await fetch(link.href).then(r => r.text())
+			const style = document.createElement("style")
+			style.textContent = text
+			link.replaceWith(style)
+		})
+	)
+}
+
+
 var sections = {}
 var debug = false
 
