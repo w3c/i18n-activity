@@ -1,14 +1,17 @@
 ---
-name: Make another kind of comment
-about: Comments on the review checklists or other things.
-title: ''
-labels: ''
-assignees: ''
-
+name: Report a problem with i18n review materials
+about: Give feedback on a review checklist or another document related to i18n reviews.
 ---
-These issues should only be raised to comment on problems with checklists or other documents related to i18n reviews. Please add links to the item(s) you are commenting on!
 
-DO NOT use issues in this repository for the following:
+## Document URL
 
-- Requests for document review.  Raise an issue at https://github.com/w3c/i18n-request/issues instead.
-- Discussions of technical topics.  Raise an issue in the repo of your own spec, add an i18n-tracker label, and ask us for advice in a comment.
+<!-- Link to the relevant document or section. -->
+
+## Problem and proposed change
+
+<!-- Describe the problem and suggest a change if you have one. -->
+
+<!--
+For a document review request, use https://github.com/w3c/i18n-request/issues.
+For a technical discussion about a specification, open an issue in the specification's repository, add the i18n-tracker label, and ask the i18n WG for advice in a comment.
+-->
