@@ -1,6 +1,12 @@
 # i18n-activity
 Home pages, charters, style-guides, and similar documents related to the [W3C Internationalization Activity](https://www.w3.org/International/).
 
+## What is W3C Internationalization?
+
+W3C Internationalization (i18n) brings together language experts, authors, and spec developers to make the Web work across languages, writing systems, and cultures. The Internationalization Working Group reviews web specifications and publishes practical guidance for developers. Language task forces document how different writing systems work and identify gaps in browser support.
+
+## Issues and feedback
+
 Please DO NOT RAISE ISSUES in this repository other than for the tracking of WG review comments.  If you really need to make a comment on one of the few documents in this repo, please send email to xfq@w3.org.  
 
 If you want to comment on a document that the WG produces, please use the issues list for the repo where that document is produced. For comments on articles and tutorials, it makes life slightly easier if you use the "Leave a comment" link at the bottom right of the article page.
